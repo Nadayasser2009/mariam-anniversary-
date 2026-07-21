@@ -1,0 +1,255 @@
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #faf9f6;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- SCREEN 1: INTRO --- */
+        #screen1 {
+            text-align: center;
+            cursor: pointer;
+            display: block;
+            z-index: 10;
+        }
+        .intro-title {
+            font-size: 32px;
+            color: #2b2b2b;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .envelope-art {
+            width: 140px;
+            height: 90px;
+            background: #e2b48c;
+            position: relative;
+            margin: 20px auto;
+            border: 4px solid #000;
+        }
+        .envelope-art::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 66px solid transparent;
+            border-right: 66px solid transparent;
+            border-top: 45px solid #d4a373;
+        }
+        .heart-seal {
+            position: absolute;
+            top: 25px; left: 58px; width: 16px; height: 16px;
+            background: #ff4d6d;
+            transform: rotate(45deg);
+        }
+        .heart-seal::before, .heart-seal::after {
+            content: '';
+            width: 16px; height: 16px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart-seal::before { top: -8px; left: 0; }
+        .heart-seal::after { left: -8px; top: 0; }
+        .intro-footer {
+            font-size: 24px;
+            color: #2b2b2b;
+            margin-top: 20px;
+        }
+
+        /* --- SCREEN 2: LINED NOTEBOOK LETTER --- */
+        #screen2 {
+            display: none;
+            width: 90%;
+            max-width: 450px;
+            background: #fffdf0;
+            border: 4px solid #000000;
+            padding: 30px;
+            box-shadow: 8px 8px 0px #000000;
+            position: relative;
+            background-image: linear-gradient(#e8e6cb 1px, transparent 1px);
+            background-size: 100% 28px;
+            z-index: 5;
+        }
+        #screen2::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 30px; width: 2px; height: 100%;
+            background-color: #ffb3c6;
+        }
+        .letter-header {
+            font-size: 28px;
+            color: #ff4d6d;
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-weight: bold;
+        }
+        .letter-body {
+            font-size: 16px;
+            color: #2b2b2b;
+            line-height: 28px;
+            text-align: right;
+            direction: ltr;
+            white-space: pre-line;
+            padding-left: 20px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .action-button {
+            display: block;
+            margin: 20px auto 0 auto;
+            background: #ff4d6d;
+            color: white;
+            border: 3px solid #000;
+            padding: 10px 20px;
+            font-size: 20px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 #000;
+            font-weight: bold;
+        }
+        .action-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0 #000;
+        }
+
+        /* --- SCREEN 3: LILIES FINALE --- */
+        #screen3 {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 5;
+        }
+        .lily-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .flower-bud {
+            width: 30px;
+            height: 30px;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+        }
+        .flower-center {
+            width: 10px;
+            height: 10px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            position: absolute;
+            top: 7px; left: 7px;
+            border: 1px solid #000;
+        }
+        .flower-stem {
+            width: 6px;
+            height: 35px;
+            background: #4caf50;
+            margin: 0 auto;
+            border: 2px solid #000;
+        }
+        .finale-quote {
+            font-size: 22px;
+            color: #2b2b2b;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .finale-title {
+            font-size: 28px;
+            color: #ff0a54;
+            font-weight: bold;
+        }
+
+        /* --- BACKGROUND BALLOONS --- */
+        .balloon-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            display: none;
+            z-index: 1;
+        }
+        .heart-balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            animation: riseUp 6s linear infinite;
+        }
+        @keyframes riseUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1 -->
+    <div id="screen1" onclick="goToScreen2()">
+        <div class="intro-title">hi baby!</div>
+        <div class="envelope-art">
+            <div class="heart-seal"></div>
+        </div>
+        <div class="intro-footer">got a mail for you &lt;3</div>
+    </div>
+
+    <!-- BACKGROUND BALLOONS -->
+    <div class="balloon-wrapper" id="balloons">
+        <div class="heart-balloon" style="left: 15%; animation-delay: 0s; background: #ff758f;"></div>
+        <div class="heart-balloon" style="left: 45%; animation-delay: 2s; background: #ff4d6d;"></div>
+        <div class="heart-balloon" style="left: 75%; animation-delay: 1s; background: #ff758f;"></div>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div id="screen2">
+        <div class="letter-header">To: Mariam ❤️</div>
+        <div class="letter-body">Msh aaref abd’ mnen wla mnen bs bgd a7san shahr f hyate aalshan enty maaya feh bgd shahr feh kol haga enty kol haga lya mraty w sahbty w nor einy w bnty kol haga lya bgd ana msh aayez gherk fel dnia di enty alby w 3a’ly mfesh wa’t by3dy gher lma bfkr feky bgd kol haga lya aayez a’olk y loly enk bgd gamela awe shakl w shkhsya w kolo w b7md rbna kol yom eno rz’ny beky enty kol ma lya rz’ny b wahda gamela bs bdan supportive bs bdan feky kol haga hlwa y mariam bgd kol el atmnah dlw eny ashofk y ahla haga f hyate w da walahy msh klam w khlas w da bs awl shahr w et3wdy en kol shahr htla’y massege zy di w ymkn ahsan kman l’n enty tstahly kol haga fel dnia y ahla wahda fel dnia bgd msh b3tbrk sahbty w bs b3tbrk bnty bkhaf aaliky aktr mn nfsy bhtm beky aktr mn ma bhtm bnfsy msh aayz abdan ashof feky haga whsha y banoty w ahb a’olk kol shahr wehna maa baad w myfr’nash abdan aan baad w rbna ykhliky kya y aghla ma lya❤️❤️</div>
+        <button class="action-button" onclick="goToScreen3()">Ohh, you got mail! 😉</button>
+    </div>
+
+    <!-- SCREEN 3 -->
+    <div id="screen3">
+        <div class="lily-row">
+            <div><div class="flower-bud"><div class="flower-center"></div></div><div class="flower-stem"></div></div>
+            <div><div class="flower-bud"><div class="flower-center"></div></div><div class="flower-stem"></div></div>
+            <div><div class="flower-bud"><div class="flower-center"></div></div><div class="flower-stem"></div></div>
+        </div>
+        <div class="finale-quote">"because i remember every single detail, i know you like lilies but i love you more"</div>
+        <div class="finale-title">happy monthly anniversary ❤️</div>
+    </div>
+
+    <script>
+        function goToScreen2() {
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('screen2').style.display = 'block';
+            document.getElementById('balloons').style.display = 'block';
+        }
+
+        function goToScreen3() {
+            document.getElementById('screen2').style.display = 'none';
+            document.getElementById('screen3').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
